@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merry Christmas & Happy New Year 2027</title>
+
+  <!-- พรีวิวตอนแปะลิงก์ใน LINE (เปลี่ยน USERNAME และใส่รูป cover.jpg ขนาด 1200x630) -->
+  <meta property="og:title" content="🎁 มีของขวัญส่งท้ายปีถึงคุณ">
+  <meta property="og:description" content="กรอกรหัส 4 หลักเพื่อเปิดกล่อง 🎄✨">
+  <meta property="og:image" content="https://USERNAME.github.io/holiday-2027/img/cover.jpg">
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    /* ===== Theme ===== */
+    :root {
+      --cream: #F7F3EA;
+      --paper: #FFFDF7;
+      --pine: #1F4E3D;
+      --pine-soft: #E4EDE8;
+      --burgundy: #8B2635;
+      --burgundy-soft: #F6E7E9;
+      --gold: #D4AF37;
+      --gold-soft: #F3E6B8;
+      --ink: #3B2A1A;
+      --muted: #6B5D4F;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at top, var(--paper) 0%, var(--cream) 55%, #EFE6D2 100%);
+      font-family: system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .hidden { display: none !important; }
+
+    /* ===== หิมะโปรย ===== */
+    .snow { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      left: var(--x);
+      width: var(--s);
+      height: var(--s);
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 6px rgba(31, 78, 61, 0.35);
+      opacity: var(--o);
+      animation: snowFall var(--t) linear var(--d) infinite;
+    }
+
+    .flake.icon {
+      width: auto; height: auto;
+      background: none; box-shadow: none;
+      font-size: var(--fs);
+      color: #B9CBC2;
+    }
+
+    @keyframes snowFall {
+      0%   { transform: translate(0, -5vh) rotate(0deg); }
+      25%  { transform: translate(12px, 25vh) rotate(90deg); }
+      50%  { transform: translate(-10px, 55vh) rotate(180deg); }
+      75%  { transform: translate(8px, 80vh) rotate(270deg); }
+      100% { transform: translate(-6px, 110vh) rotate(360deg); }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+
+    /* ===== หน้าล็อกรหัส ===== */
+    .passcode-card {
+      position: relative;
+      z-index: 1;
+      max-width: 320px;
+      width: 100%;
+      background-color: var(--paper);
+      padding: 32px 20px;
+      border-radius: 24px;
+      border: 1.5px solid var(--gold-soft);
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .card-header h3 { font-size: 16px; color: var(--burgundy); margin-bottom: 16px; }
+    .card-desc { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .card-hint { font-size: 11.5px; color: var(--pine); margin-bottom: 22px; }
+
+    .passcode-group { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; }
+
+    .passcode-group input {
+      width: 48px;
+      height: 52px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      color: var(--ink);
+      border: 2px solid #CFDDD5;
+      border-radius: 12px;
+      outline: none;
+      background-color: #ffffff;
+      transition: border-color 0.2s;
+      box-shadow: 0 10px 24px rgba(31, 78, 61, 0.12);
+    }
+
+    .passcode-group input:focus { border-color: var(--gold); }
+
+    .btn-unlock {
+      background-color: var(--burgundy);
+      color: #ffffff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(139, 38, 53, 0.35);
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn-unlock:hover { opacity: 0.9; }
+    .btn-unlock:active { transform: scale(0.9); }
+
+    .shake { animation: shake 0.35s ease-in-out; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-5px); }
+      80% { transform: translateX(5px); }
+    }
+
+    /* ===== กล่องของขวัญ ===== */
+    .gift-icon {
+      display: inline-block;
+      margin-bottom: 6px;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .gift-lid {
+      transform-box: fill-box;
+      transform-origin: center bottom;
+      animation: lidWiggle 3s ease-in-out infinite;
+    }
+
+    @keyframes lidWiggle {
+      0%, 78%, 100% { transform: rotate(0); }
+      83% { transform: translateY(-3px) rotate(-6deg); }
+      88% { transform: translateY(-2px) rotate(5deg); }
+      93% { transform: rotate(-3deg); }
+    }
+
+    .gift-icon.open .gift-lid { animation: lidOpen 0.6s ease-out forwards; }
+
+    @keyframes lidOpen {
+      to { transform: translate(16px, -34px) rotate(28deg); opacity: 0; }
+    }
+
+    /* ===== Retro Window ===== */
+    .retro-window {
+      position: relative;
+      z-index: 1;
+      max-width: 360px;
+      width: 100%;
+      margin: 30px auto;
+      background-color: var(--paper);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(139, 38, 53, 0.18);
+    }
+
+    .window-header {
+      display: flex;
+      align-items: center;
+      background-color: var(--pine);
+      color: var(--cream);
+      padding: 10px 14px;
+      border-bottom: 2px solid var(--gold);
+      font-weight: bold;
+    }
+
+    .window-dots { display: flex; gap: 4px; font-size: 10px; }
+    .window-title { margin-left: 10px; font-size: 13px; }
+
+    .window-body { padding: 22px 18px; text-align: left; }
+    .window-body h3 { font-size: 15px; color: var(--burgundy); margin-bottom: 12px; }
+
+    .window-body p {
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: var(--muted);
+      min-height: 1.8em;
+    }
+
+    .letter-sign {
+      margin-top: 16px;
+      color: var(--burgundy) !important;
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .typing::after {
+      content: '|';
+      margin-left: 2px;
+      color: var(--gold);
+      animation: blink 0.8s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ===== มิเตอร์ความอุ่น ===== */
+    .fuel-card {
+      margin: 0 16px;
+      background-color: #FFF9EC;
+      border: 1.5px dashed var(--gold);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .fuel-title { font-size: 13px; font-weight: bold; color: var(--burgundy); margin-bottom: 8px; }
+
+    .meter-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    #fuel-meter { width: 140px; height: 20px; }
+    #fuel-percent { font-size: 14px; font-weight: bold; color: #B08D1E; }
+
+    .btn-refuel {
+      background-color: var(--burgundy-soft);
+      color: var(--burgundy);
+      border: 1px solid var(--burgundy);
+      padding: 6px 16px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-refuel:hover:not(:disabled) { background-color: var(--burgundy); color: #ffffff; }
+    .btn-refuel:active { transform: scale(0.96); }
+
+    .fuel-congrats {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--pine);
+      background-color: var(--pine-soft);
+      padding: 8px;
+      border-radius: 8px;
+      font-weight: bold;
+      line-height: 1.4;
+    }
+
+        /* ===== Year in Review 2026 : Infinite Filmstrip ===== */
+    .gallery-section { margin-top: 24px; text-align: center; }
+    .gallery-title { color: var(--burgundy); font-size: 1.1rem; margin-bottom: 4px; }
+    .film-hint { font-size: 11.5px; color: var(--muted); margin-bottom: 12px; }
+
+    .filmstrip {
+      --frame-w: clamp(180px, 58vw, 220px); /* ขนาดรูป: ใหญ่พอเห็นหน้าชัดบนมือถือ */
+      --film: #2A211B;
+      position: relative;
+      overflow: hidden;                      /* ไม่ล้นขอบจอ */
+      background: var(--film);
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;           /* แตะค้างแล้วไม่เด้งเมนูบันทึกรูป */
+      -webkit-tap-highlight-color: transparent;
+      touch-action: pan-y;                   /* ยังเลื่อนหน้าขึ้นลงได้ปกติ */
+    }
+
+    /* ขอบซ้ายขวาค่อย ๆ จางลง */
+    .filmstrip::before,
+    .filmstrip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 22px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .filmstrip::before { left: 0;  background: linear-gradient(90deg, var(--film), transparent); }
+    .filmstrip::after  { right: 0; background: linear-gradient(-90deg, var(--film), transparent); }
+
+    .film-track {
+      display: flex;
+      width: max-content;
+      animation: filmScroll 80s linear infinite; /* เลขยิ่งมากยิ่งช้า */
+      will-change: transform;
+    }
+
+    @keyframes filmScroll {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* หยุดชั่วคราว: แตะค้าง (มือถือ) / เอาเมาส์ชี้ (คอม) */
+    .filmstrip:active .film-track { animation-play-state: paused; }
+    @media (hover: hover) {
+      .filmstrip:hover .film-track { animation-play-state: paused; }
+    }
+
+    /* แต่ละช่องฟิล์ม + รูเฟืองบนล่าง */
+    .film-frame {
+      flex: 0 0 auto;
+      width: calc(var(--frame-w) + 12px);
+      margin: 0;
+      padding: 22px 6px 22px;
+      background:
+        repeating-linear-gradient(90deg, rgba(247, 243, 234, 0.85) 0 9px, transparent 9px 20px) left 4px top 7px / 100% 7px no-repeat,
+        repeating-linear-gradient(90deg, rgba(247, 243, 234, 0.85) 0 9px, transparent 9px 20px) left 4px bottom 7px / 100% 7px no-repeat,
+        var(--film);
+    }
+
+    .film-img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;        /* รูปไม่เบี้ยว */
+      display: block;
+      border-radius: 3px;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .film-frame figcaption {
+      margin-top: 6px;
+      font-family: ui-monospace, 'Courier New', monospace;
+      font-size: 10.5px;
+      letter-spacing: 2px;
+      color: var(--gold);
+    }
+
+    /* ผู้ใช้ที่ตั้งค่าลดการเคลื่อนไหว: ไม่หมุนเอง แต่ปัดดูเองได้ */
+    @media (prefers-reduced-motion: reduce) {
+      .film-track { animation: none; }
+      .filmstrip { overflow-x: auto; }
+    }
+    /* ===== ต้นคริสต์มาส ===== */
+    .tree-section {
+      margin-top: 30px;
+      padding: 0 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .tree-title { color: var(--pine); font-size: 1.15rem; margin-bottom: 10px; }
+
+    .countdown {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--burgundy);
+      background: var(--gold-soft);
+      padding: 6px 14px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .tree {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 10px auto 6px;
+      animation: treeIn 0.7s cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+
+    @keyframes treeIn {
+      0% { opacity: 0; transform: translateY(30px) scale(0.85); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .star {
+      position: relative;
+      z-index: 4;
+      font-size: 30px;
+      line-height: 1;
+      color: #B8A98A;
+      margin-bottom: -6px;
+      transition: color 0.4s, text-shadow 0.4s;
+    }
+
+    .tier {
+      position: relative;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+      background: linear-gradient(180deg, #2C6B53, var(--pine));
+    }
+
+    .tier-1 { width: 90px;  height: 60px; z-index: 3; }
+    .tier-2 { width: 140px; height: 70px; margin-top: -28px; z-index: 2; }
+    .tier-3 { width: 190px; height: 80px; margin-top: -32px; z-index: 1; }
+
+    .trunk { width: 28px; height: 24px; background: #6B4A2B; border-radius: 0 0 4px 4px; }
+
+    .light {
+      position: absolute;
+      left: var(--x);
+      top: var(--y);
+      width: 9px;
+      height: 9px;
+      margin: -4.5px 0 0 -4.5px;
+      border-radius: 50%;
+      background: #4E6B5E;
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .light:nth-child(3n+1) { --c: var(--gold); }
+    .light:nth-child(3n+2) { --c: #E0485A; }
+    .light:nth-child(3n)   { --c: #FFF6D5; }
+
+    .tree.lit .light {
+      background: var(--c);
+      box-shadow: 0 0 6px 2px var(--c);
+      animation: twinkle 1.2s ease-in-out infinite alternate;
+    }
+
+    .tree.lit .light:nth-child(2n) { animation-delay: 0.4s; }
+    .tree.lit .light:nth-child(3n) { animation-delay: 0.8s; }
+
+    @keyframes twinkle {
+      0%   { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1;    transform: scale(1.15); }
+    }
+
+    .tree.lit .star {
+      color: var(--gold);
+      text-shadow: 0 0 10px var(--gold), 0 0 22px rgba(212, 175, 55, 0.7);
+      animation: starGlow 1.6s ease-in-out infinite alternate;
+    }
+
+    @keyframes starGlow {
+      0%   { transform: scale(1); }
+      100% { transform: scale(1.15); }
+    }
+
+    .btn-light {
+      background-color: var(--burgundy);
+      color: #ffffff;
+      padding: 12px 22px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(139, 38, 53, 0.35);
+      transition: transform 0.2s, background-color 0.2s;
+      margin-top: 16px;
+    }
+
+    .btn-light.on { background-color: var(--pine); }
+    .btn-light:active { transform: scale(0.96); }
+
+    .newyear-message {
+      margin-top: 20px;
+      padding: 16px 20px;
+      background-color: #FFF9EC;
+      border: 2px dashed var(--gold);
+      border-radius: 12px;
+      color: var(--ink);
+      max-width: 320px;
+      width: 100%;
+    }
+
+    .newyear-message h4 { font-size: 1.1rem; margin-bottom: 8px; color: var(--burgundy); }
+    .newyear-message p { font-size: 0.9rem; line-height: 1.6; min-height: 1.6em; }
+
+    /* ===== ปุ่มล่างสุด ===== */
+    .window-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 24px 16px 22px;
+    }
+
+    .btn-mute {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background-color: var(--pine-soft);
+      color: var(--pine);
+      cursor: pointer;
+    }
+
+    .btn-mute:hover { background-color: var(--pine); color: #ffffff; }
+    .btn-mute:active { transform: scale(0.96); }
+
+    .btn-unlocks {
+      display: inline-flex;
+      background-color: var(--pine);
+      color: #ffffff;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(31, 78, 61, 0.3);
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn-unlocks:hover { opacity: 0.9; }
+    .btn-unlocks:active { transform: scale(0.9); }
+
+    /* ===== โหมดปีใหม่ ===== */
+body {
+  transition: background 1.2s ease;
+}
+
+body.ny-mode {
+  background: radial-gradient(circle at top, #2C6B53 0%, #1F4E3D 50%, #12301F 100%);
+}
+
+body.ny-mode .flake {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+}
+
+body.ny-mode .flake.icon {
+  background: none;
+  box-shadow: none;
+  color: var(--gold-soft);
+}
+  </style>
+</head>
+
+<body>
+  <div class="snow" id="snow" aria-hidden="true"></div>
+
+  <!-- ===== หน้าล็อกรหัส ===== -->
+  <article class="passcode-card">
+    <div class="gift-icon" id="giftIcon">
+      <svg width="76" height="76" viewBox="0 0 100 100">
+        <ellipse cx="50" cy="91" rx="30" ry="4" fill="rgba(59,42,26,0.15)" />
+        <rect x="20" y="46" width="60" height="42" rx="4" fill="#8B2635" />
+        <rect x="45" y="46" width="10" height="42" fill="#D4AF37" />
+        <circle cx="30" cy="60" r="2" fill="#F3E6B8" />
+        <circle cx="70" cy="74" r="2" fill="#F3E6B8" />
+        <circle cx="33" cy="80" r="1.5" fill="#F3E6B8" />
+        <circle cx="66" cy="57" r="1.5" fill="#F3E6B8" />
+        <g class="gift-lid">
+          <rect x="15" y="34" width="70" height="14" rx="3" fill="#A33445" />
+          <rect x="45" y="34" width="10" height="14" fill="#D4AF37" />
+          <path d="M50,34 C40,14 20,20 31,30 C36,35 44,35 50,34 Z" fill="#D4AF37" />
+          <path d="M50,34 C60,14 80,20 69,30 C64,35 56,35 50,34 Z" fill="#D4AF37" />
+          <circle cx="50" cy="33" r="5" fill="#B8912A" />
+        </g>
+      </svg>
+    </div>
+
+    <header class="card-header">
+      <h3>🎁 A Holiday Gift For You</h3>
+    </header>
+
+    <p class="card-desc">กรอกรหัส 4 หลักเพื่อเปิดกล่องของขวัญส่งท้ายปี</p>
+    <p class="card-hint">💡 คำใบ้: วันคริสต์มาส (วัน + เดือน) 🎄</p>
+
+    <div class="passcode-group">
+      <input type="text" inputmode="numeric" maxlength="1" id="pin1" placeholder="•">
+      <input type="text" inputmode="numeric" maxlength="1" id="pin2" placeholder="•">
+      <input type="text" inputmode="numeric" maxlength="1" id="pin3" placeholder="•">
+      <input type="text" inputmode="numeric" maxlength="1" id="pin4" placeholder="•">
+    </div>
+
+    <footer class="card-footer">
+      <button type="button" class="btn-unlock">🔒 ปลดล็อก</button>
+    </footer>
+  </article>
+
+  <!-- ===== การ์ดหลัก ===== -->
+  <article class="retro-window hidden">
+    <header class="window-header">
+      <div class="window-dots">
+        <span>🔴</span><span>🟡</span><span>🟢</span>
+      </div>
+      <span class="window-title">🎄 holiday_2026→2027.txt</span>
+    </header>
+
+    <section class="window-body">
+      <h3>🎄 Merry Christmas & Happy New Year 2027</h3>
+      <p id="letterText"></p>
+      <p class="letter-sign"><strong>Love you Babe ❤️</strong></p>
+    </section>
+
+    <section class="fuel-card">
+      <p class="fuel-title">☕ เติมความอุ่นก่อนเข้าหน้าหนาว</p>
+      <div class="meter-wrapper">
+        <meter id="fuel-meter" min="0" max="100" low="30" high="70" optimum="100" value="25"></meter>
+        <span id="fuel-percent">25%</span>
+      </div>
+      <button type="button" class="btn-refuel" id="btn-refuel">☕ เติมความอุ่น (+25%)</button>
+      <p class="fuel-congrats hidden" id="fuel-congrats">🎉 ความอุ่นเต็ม 100% พร้อมส่งท้ายปี 2026 ไปด้วยกันนะงับ! ✨</p>
+    </section>
+
+           <!-- ===== Year in Review 2026 : แถบฟิล์ม 12 ใบ ===== -->
+    <section id="gallerySection" class="gallery-section hidden">
+      <h3 class="gallery-title">🎞️ Year in Review 2026</h3>
+      <p class="film-hint">แตะค้างหรือชี้เมาส์เพื่อหยุดดูรูป</p>
+
+      <div class="filmstrip" ontouchstart="">
+        <div class="film-track">
+          <!-- ชุดที่ 1 -->
+          <figure class="film-frame"><img src="img/01.jpg" alt="ความทรงจำที่ 1" class="film-img"><figcaption>01 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/02.jpg" alt="ความทรงจำที่ 2" class="film-img"><figcaption>02 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/03.jpg" alt="ความทรงจำที่ 3" class="film-img"><figcaption>03 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/04.jpg" alt="ความทรงจำที่ 4" class="film-img"><figcaption>04 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/05.jpg" alt="ความทรงจำที่ 5" class="film-img"><figcaption>05 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/06.jpg" alt="ความทรงจำที่ 6" class="film-img"><figcaption>06 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/07.jpg" alt="ความทรงจำที่ 7" class="film-img"><figcaption>07 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/08.jpg" alt="ความทรงจำที่ 8" class="film-img"><figcaption>08 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/09.jpg" alt="ความทรงจำที่ 9" class="film-img"><figcaption>09 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/10.jpg" alt="ความทรงจำที่ 10" class="film-img"><figcaption>10 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/11.jpg" alt="ความทรงจำที่ 11" class="film-img"><figcaption>11 / 12</figcaption></figure>
+          <figure class="film-frame"><img src="img/12.jpg" alt="ความทรงจำที่ 12" class="film-img"><figcaption>12 / 12</figcaption></figure>
+
+          <!-- ชุดที่ 2: ซ้ำเพื่อให้วนต่อเนื่อง (ถ้าแก้ชุดที่ 1 ต้องแก้ตรงนี้ให้ตรงกันด้วย) -->
+          <figure class="film-frame" aria-hidden="true"><img src="img/01.jpg" alt="" class="film-img"><figcaption>01 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/02.jpg" alt="" class="film-img"><figcaption>02 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/03.jpg" alt="" class="film-img"><figcaption>03 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/04.jpg" alt="" class="film-img"><figcaption>04 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/05.jpg" alt="" class="film-img"><figcaption>05 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/06.jpg" alt="" class="film-img"><figcaption>06 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/07.jpg" alt="" class="film-img"><figcaption>07 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/08.jpg" alt="" class="film-img"><figcaption>08 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/09.jpg" alt="" class="film-img"><figcaption>09 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/10.jpg" alt="" class="film-img"><figcaption>10 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/11.jpg" alt="" class="film-img"><figcaption>11 / 12</figcaption></figure>
+          <figure class="film-frame" aria-hidden="true"><img src="img/12.jpg" alt="" class="film-img"><figcaption>12 / 12</figcaption></figure>
+        </div>
+      </div>
+    </section>
+    <!-- ===== ต้นคริสต์มาส + พลุ 2027 ===== -->
+    <section id="treeSection" class="tree-section hidden">
+      <h3 class="tree-title">🎄 ต้นคริสต์มาสของเรา</h3>
+      <p class="countdown" id="countdown"></p>
+
+      <div id="tree" class="tree">
+        <div class="star">★</div>
+        <div class="tier tier-1">
+          <span class="light" style="--x:45%; --y:55%"></span>
+          <span class="light" style="--x:30%; --y:85%"></span>
+          <span class="light" style="--x:66%; --y:80%"></span>
+        </div>
+        <div class="tier tier-2">
+          <span class="light" style="--x:40%; --y:52%"></span>
+          <span class="light" style="--x:60%; --y:62%"></span>
+          <span class="light" style="--x:25%; --y:86%"></span>
+          <span class="light" style="--x:50%; --y:86%"></span>
+          <span class="light" style="--x:75%; --y:86%"></span>
+        </div>
+        <div class="tier tier-3">
+          <span class="light" style="--x:45%; --y:48%"></span>
+          <span class="light" style="--x:30%; --y:70%"></span>
+          <span class="light" style="--x:70%; --y:66%"></span>
+          <span class="light" style="--x:15%; --y:90%"></span>
+          <span class="light" style="--x:50%; --y:88%"></span>
+          <span class="light" style="--x:85%; --y:90%"></span>
+        </div>
+        <div class="trunk"></div>
+      </div>
+
+      <button id="lightBtn" class="btn-light" type="button">🎄 เปิดไฟต้นคริสต์มาส & ต้อนรับ 2027 ✨</button>
+
+      <div id="newYearMessage" class="newyear-message hidden">
+        <h4>🎆 Happy New Year 2027! 🎆</h4>
+        <p id="newYearText"></p>
+      </div>
+    </section>
+
+    <div class="window-actions">
+      <button id="muteBtn" class="btn-mute" type="button">🔊 ปิดเสียง</button>
+      <button type="button" class="btn-unlocks">🔒 พับเก็บการ์ด</button>
+    </div>
+  </article>
+
+  <!-- 🎵 เปลี่ยนเพลง: อัป mp3 ลง repo แล้วแก้ src เป็น เช่น "music/christmas.mp3" -->
+  <audio id="bgMusic" src="https://cdn.jsdelivr.net/gh/thanachotr/hbd-music@main/Spring-Flowers(chosic.com).mp3" loop preload="auto"></audio>
+
+  <script>
+    /* ==========================================
+       ⚙️ ตั้งค่าตรงนี้ที่เดียว
+       ========================================== */
+    const PASSCODE = '2512';
+    const TYPE_SPEED = 45;
+    const NEW_YEAR = new Date('2027-01-01T00:00:00+07:00');
+
+    const LETTER_TEXT =
+      'ปีนี้ผ่านไปไวสุดๆ ขอบคุณที่รักที่อยู่ข้างเค้ามาตลอดปี 2026 นะ ' +
+      'ทั้งวันที่ดีและวันที่เหนื่อย ปีหน้า 2027 ขอให้สุขภาพแข็งแรง ไม่เจ็บไม่ป่วย ' +
+      'งานราบรื่น คิดอะไรขอให้สมหวังทุกอย่าง ขอให้เรา2คนได้ไปเที่ยวด้วยกัน หาของกินหาร้านอร่อยๆกินด้วยกัน ' +
+      'เพิ่มอีกเยอะ ๆ ด้วยกันนะคะเบบี๋ 🎄✨ ' + ' รักที่รักมากๆๆนะ เลิฟที่สุดดดด 💖💖💖';
+
+    const NEW_YEAR_TEXT =
+      'ขอบคุณสำหรับปี 2026 ที่แสนอบอุ่น ปี 2027 ก็ฝากตัวด้วยนะงับ  ' +
+      'ขอให้เป็นปีที่มีแต่รอยยิ้มของเราสองคน อยู่ด้วยกันไปนานๆเลย 🥂❤️';
+
+    /* ==========================================
+       DOM
+       ========================================== */
+    const unlockBtn = document.querySelector('.btn-unlock');
+    const passcodeCard = document.querySelector('.passcode-card');
+    const retroWindow = document.querySelector('.retro-window');
+    const lockBtn = document.querySelector('.btn-unlocks');
+    const bgMusic = document.querySelector('#bgMusic');
+    const pins = Array.from(document.querySelectorAll('.passcode-group input'));
+    const giftIcon = document.querySelector('#giftIcon');
+
+    const letterText = document.querySelector('#letterText');
+    const fuelMeter = document.querySelector('#fuel-meter');
+    const fuelPercent = document.querySelector('#fuel-percent');
+    const btnRefuel = document.querySelector('#btn-refuel');
+    const fuelCongrats = document.querySelector('#fuel-congrats');
+    const muteBtn = document.querySelector('#muteBtn');
+    const gallerySection = document.querySelector('#gallerySection');
+
+    const treeSection = document.querySelector('#treeSection');
+    const tree = document.querySelector('#tree');
+    const lightBtn = document.querySelector('#lightBtn');
+    const newYearMessage = document.querySelector('#newYearMessage');
+    const newYearText = document.querySelector('#newYearText');
+    const countdownEl = document.querySelector('#countdown');
+    const snow = document.querySelector('#snow');
+
+    let LIGHT_BTN_OFF = '🎄 เปิดไฟต้นคริสต์มาส & ต้อนรับ 2027 ✨';
+    const LIGHT_BTN_ON = '🌙 ปิดไฟต้นคริสต์มาส';
+    const FIREWORK_COLORS = ['#D4AF37', '#8B2635', '#1F4E3D', '#F7F3EA', '#FFF6D5'];
+
+    /* ==========================================
+       ❄️ หิมะ
+       ========================================== */
+    function createSnow(count) {
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement('span');
+        const isIcon = i % 4 === 0;
+        flake.className = isIcon ? 'flake icon' : 'flake';
+        if (isIcon) flake.textContent = '❄\uFE0E';
+
+        const duration = 12 + Math.random() * 10;
+        flake.style.setProperty('--x', Math.random() * 100 + 'vw');
+        flake.style.setProperty('--s', 3 + Math.random() * 5 + 'px');
+        flake.style.setProperty('--fs', 10 + Math.random() * 8 + 'px');
+        flake.style.setProperty('--o', (0.5 + Math.random() * 0.5).toFixed(2));
+        flake.style.setProperty('--t', duration + 's');
+        flake.style.setProperty('--d', -Math.random() * duration + 's');
+        snow.appendChild(flake);
+      }
+    }
+    createSnow(window.innerWidth < 480 ? 28 : 45);
+
+    /* ==========================================
+       ⌨️ Typewriter (ภาษาไทยไม่แยกสระ)
+       ========================================== */
+    function splitGraphemes(text) {
+      if (window.Intl && Intl.Segmenter) {
+        const seg = new Intl.Segmenter('th', { granularity: 'grapheme' });
+        return Array.from(seg.segment(text), (s) => s.segment);
+      }
+      return Array.from(text);
+    }
+
+    function typeWriter(el, text, speed = TYPE_SPEED) {
+      clearTimeout(el._typingTimer);
+      const chars = splitGraphemes(text);
+      let i = 0;
+      el.textContent = '';
+      el.classList.add('typing');
+
+      (function tick() {
+        if (i < chars.length) {
+          el.textContent += chars[i++];
+          el._typingTimer = setTimeout(tick, speed);
+        } else {
+          el.classList.remove('typing');
+        }
+      })();
+    }
+
+    function stopTyping(el) {
+      clearTimeout(el._typingTimer);
+      el.textContent = '';
+      el.classList.remove('typing');
+    }
+
+    /* ==========================================
+       🎆 พลุ
+       ========================================== */
+    let fireworksTimer = null;
+
+    function launchFireworks(duration = 4000) {
+      if (typeof confetti !== 'function') return;
+      clearInterval(fireworksTimer);
+      const end = Date.now() + duration;
+
+      fireworksTimer = setInterval(function () {
+        if (Date.now() > end) {
+          clearInterval(fireworksTimer);
+          confetti({ particleCount: 180, spread: 120, origin: { y: 0.6 }, colors: FIREWORK_COLORS, disableForReducedMotion: true });
+          return;
+        }
+        confetti({
+          particleCount: 60,
+          startVelocity: 30,
+          spread: 360,
+          ticks: 70,
+          gravity: 0.9,
+          scalar: 0.9,
+          origin: { x: 0.2 + Math.random() * 0.6, y: 0.1 + Math.random() * 0.3 },
+          colors: FIREWORK_COLORS,
+          disableForReducedMotion: true
+        });
+      }, 350);
+    }
+
+    /* ==========================================
+
+   ⏳ นับถอยหลังสู่ 2027 + โหมดปีใหม่
+
+   ========================================== */
+
+let isNewYearMode = false;
+
+
+function enterNewYearMode() {
+
+  if (isNewYearMode) return; // ทำแค่ครั้งเดียว
+
+  isNewYearMode = true;
+
+
+  document.body.classList.add('ny-mode');
+
+  document.title = '🎆 Happy New Year 2027';
+
+  document.querySelector('.window-body h3').textContent = '🎆 Happy New Year 2027!';
+
+  document.querySelector('.tree-title').textContent = '🎆 ต้อนรับปี 2027 ด้วยกัน';
+
+
+  LIGHT_BTN_OFF = '🎆 จุดพลุฉลอง 2027 ✨';
+
+  if (!tree.classList.contains('lit')) lightBtn.textContent = LIGHT_BTN_OFF;
+
+
+  // ยิงพลุเองเฉพาะตอนที่การ์ดเปิดอยู่ตอนเที่ยงคืนพอดี
+
+  if (!retroWindow.classList.contains('hidden')) launchFireworks(6000);
+
+}
+
+
+function updateCountdown() {
+
+  const diff = NEW_YEAR - Date.now();
+
+  if (diff <= 0) {
+
+    countdownEl.textContent = '🎉 ยินดีต้อนรับสู่ปี 2027 แล้วนะงับ!';
+
+    enterNewYearMode();
+
+    return;
+
+  }
+
+  const d = Math.floor(diff / 86400000);
+
+  const h = Math.floor(diff / 3600000) % 24;
+
+  const m = Math.floor(diff / 60000) % 60;
+
+  const s = Math.floor(diff / 1000) % 60;
+
+  countdownEl.textContent = `⏳ อีก ${d} วัน ${h} ชม. ${m} นาที ${s} วิ จะถึง 2027`;
+
+}
+
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+    /* ==========================================
+       🔄 Reset
+       ========================================== */
+    function resetAll() {
+      pins.forEach((p) => (p.value = ''));
+      pins[0].focus();
+
+      giftIcon.classList.remove('open');
+      unlockBtn.disabled = false;
+
+      stopTyping(letterText);
+      stopTyping(newYearText);
+
+      fuelMeter.value = 25;
+      fuelPercent.textContent = '25%';
+      btnRefuel.textContent = '☕ เติมความอุ่น (+25%)';
+      btnRefuel.disabled = false;
+      fuelCongrats.classList.add('hidden');
+
+      bgMusic.muted = false;
+      muteBtn.textContent = '🔊 ปิดเสียง';
+
+      gallerySection.classList.add('hidden');
+      treeSection.classList.add('hidden');
+
+      tree.classList.remove('lit');
+      lightBtn.classList.remove('on');
+      lightBtn.textContent = LIGHT_BTN_OFF;
+      newYearMessage.classList.add('hidden');
+
+      clearInterval(fireworksTimer);
+      if (typeof confetti === 'function' && confetti.reset) confetti.reset();
+    }
+
+    /* ==========================================
+       🔐 ช่องรหัส
+       ========================================== */
+    pins.forEach(function (pin, idx) {
+      pin.addEventListener('input', function () {
+        pin.value = pin.value.replace(/\D/g, '');
+        if (pin.value && idx < pins.length - 1) pins[idx + 1].focus();
+      });
+
+      pin.addEventListener('keydown', function (e) {
+        if (e.key === 'Backspace' && !pin.value && idx > 0) pins[idx - 1].focus();
+        if (e.key === 'Enter') unlockBtn.click();
+      });
+    });
+
+    unlockBtn.addEventListener('click', function () {
+      const entercode = pins.map((p) => p.value).join('');
+
+      if (entercode === PASSCODE) {
+        // เล่นเพลงทันทีตอนกด (iPhone จะไม่บล็อก)
+        bgMusic.volume = 0.3;
+        bgMusic.play().catch(function (error) {
+          console.log('กำลังรอไฟล์เพลง:', error);
+        });
+
+        giftIcon.classList.add('open');
+        unlockBtn.disabled = true;
+
+        setTimeout(function () {
+          passcodeCard.classList.add('hidden');
+          retroWindow.classList.remove('hidden');
+          window.scrollTo(0, 0);
+          typeWriter(letterText, LETTER_TEXT);
+          unlockBtn.disabled = false;
+        }, 700);
+      } else {
+        passcodeCard.classList.remove('shake');
+        void passcodeCard.offsetWidth;
+        passcodeCard.classList.add('shake');
+
+        setTimeout(function () {
+          alert('รหัสยังไม่ถูกน้า ใบ้ให้: วันคริสต์มาส (วัน+เดือน) 🎄');
+          resetAll();
+        }, 350);
+      }
+    });
+
+    /* ==========================================
+       🔒 พับเก็บการ์ด
+       ========================================== */
+    lockBtn.addEventListener('click', function () {
+      passcodeCard.classList.remove('hidden');
+      retroWindow.classList.add('hidden');
+      bgMusic.pause();
+      bgMusic.currentTime = 0;
+      resetAll();
+    });
+
+    /* ==========================================
+       ☕ เติมความอุ่น
+       ========================================== */
+    btnRefuel.addEventListener('click', function () {
+      if (fuelMeter.value < 100) {
+        fuelMeter.value = fuelMeter.value + 25;
+        fuelPercent.textContent = fuelMeter.value + '%';
+
+        if (fuelMeter.value >= 100) {
+          fuelCongrats.classList.remove('hidden');
+          btnRefuel.textContent = '🤍 ความอุ่นเต็ม 100% แล้ว!';
+          btnRefuel.disabled = true;
+
+          gallerySection.classList.remove('hidden');
+          treeSection.classList.remove('hidden');
+          gallerySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    });
+
+    /* ==========================================
+       🔊 เสียง
+       ========================================== */
+    muteBtn.addEventListener('click', function () {
+      if (bgMusic.paused) {
+        bgMusic.play().catch(function (e) { console.log(e); });
+      }
+      bgMusic.muted = !bgMusic.muted;
+      muteBtn.textContent = bgMusic.muted ? '🔇 เปิดเสียง' : '🔊 ปิดเสียง';
+    });
+
+    /* ==========================================
+       🎄 ไฟต้นคริสต์มาส + พลุ
+       ========================================== */
+    lightBtn.addEventListener('click', function () {
+      const isOn = tree.classList.toggle('lit');
+      lightBtn.classList.toggle('on', isOn);
+      newYearMessage.classList.toggle('hidden', !isOn);
+
+      if (isOn) {
+        lightBtn.textContent = LIGHT_BTN_ON;
+        launchFireworks();
+        typeWriter(newYearText, NEW_YEAR_TEXT);
+        newYearMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } else {
+        lightBtn.textContent = LIGHT_BTN_OFF;
+        clearInterval(fireworksTimer);
+        stopTyping(newYearText);
+      }
+    });
+  </script>
+</body>
+</html>
