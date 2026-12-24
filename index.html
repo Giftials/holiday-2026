@@ -726,7 +726,11 @@ body.ny-mode .flake.icon {
 
     const NEW_YEAR_TEXT =
       'ขอบคุณสำหรับปี 2026 ที่แสนอบอุ่น ปี 2027 ก็ฝากตัวด้วยนะงับ  ' +
-      'ขอให้เป็นปีที่มีแต่รอยยิ้มของเราสองคน อยู่ด้วยกันไปนานๆเลย 🥂❤️';
+      'ขอให้เป็นปีที่มีแต่รอยยิ้มของเราสองคน อยู่ด้วยกันไปนานๆเลย ' + 'รักเธอค่ะที่รักของเค้า 🥂❤️' ;
+
+    const XMAS_TEXT =
+      'สุขสันต์วันคริสต์มาสนะงับ 🎄 ขอให้ปีนี้เป็นคริสต์มาสที่อบอุ่นและมีรอยยิ้ม ' +
+      'ดีใจที่มีที่รักอยู่ข้าง ๆ นะงับ ✨ แล้วตอนเที่ยงคืนปีใหม่ อย่าลืมกลับมาเปิดการ์ดนี้อีกรอบนะ!';
 
     /* ==========================================
        DOM
@@ -1046,7 +1050,10 @@ setInterval(updateCountdown, 1000);
       if (isOn) {
         lightBtn.textContent = LIGHT_BTN_ON;
         launchFireworks();
-        typeWriter(newYearText, NEW_YEAR_TEXT);
+        const msgTitle = isNewYearMode ? '🎆 Happy New Year 2027! 🎆' : '🎄 Merry Christmas! 🎄';
+        const msgBody  = isNewYearMode ? NEW_YEAR_TEXT : XMAS_TEXT;
+        newYearMessage.querySelector('h4').textContent = msgTitle;
+        typeWriter(newYearText, msgBody);
         newYearMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } else {
         lightBtn.textContent = LIGHT_BTN_OFF;
